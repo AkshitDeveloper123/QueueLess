@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --color-paper: #f8f6f0;
+  --color-ink: #20241f;
+  --color-ink-soft: #4d544b;
+  --color-tomato: #e65b3d;
+  --color-tomato-dark: #c6442c;
+  --color-sage: #dde8dc;
+  --color-sage-deep: #4f7358;
+  --color-warm: #eae5db;
+  --color-line: #ded9ce;
+  --color-surface: #ffffff;
+  --color-muted: #777c73;
+  --color-amber-ink: #946118;
+  --font-sans: 'DM Sans Variable', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --shadow-card: 0 18px 50px -32px rgba(32, 36, 31, 0.32);
+  --shadow-lift: 0 24px 60px -28px rgba(32, 36, 31, 0.42);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: #f5c9bb; color: var(--color-ink); }
+
+*:focus-visible {
+  outline: 3px solid var(--color-tomato);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.font-display { font-family: var(--font-display); font-variation-settings: 'SOFT' 40, 'WONK' 1; }
+
+.text-balance { text-wrap: balance; }
+
+.status-dot { box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 16%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes ql-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: ql-fade-up 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes ql-pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.animate-soft-pulse { animation: ql-pulse-soft 1.8s ease-in-out infinite; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
